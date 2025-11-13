@@ -15,8 +15,8 @@ trap 'echo "❌ Error occurred at line $LINENO: $BASH_COMMAND"; ./cleanup.sh; ex
 DB_NAME="church_db"
 DB_USER="church_admin"
 DB_PASS="church_password"
-SCHEMA_FILE="schema.sql"
-DATA_FILE="sample_data.sql"
+SCHEMA_FILE="sql/schema/schema.sql"
+DATA_FILE="sql/seed/sample_data.sql"
 
 # -------------------------
 # 1. Create user if not exists

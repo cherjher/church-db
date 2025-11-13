@@ -13,13 +13,28 @@ This project provides a complete database solution for church financial manageme
 ## 🗂️ Project Structure
 
 ```
-church-finance-sql/
-├── schema.sql           # Database schema (tables, constraints, sequences)
-├── sample_data.sql      # Sample data for testing and demonstration
-├── queries.sql          # Example queries for financial reports
-├── setup.sh            # Automated setup script
-├── cleanup.sh          # Database cleanup/reset script
-└── README.md           # This file
+church-db/
+├── config/              # Configuration files
+│   ├── database.yml     # Database configuration template
+│   └── README.md        # Config documentation
+├── data/                # Data files (exports, backups - gitignored)
+├── docs/                # Additional documentation
+├── notebooks/           # Jupyter notebooks for analysis
+│   └── sample.ipynb     # Sample data exploration notebook
+├── scripts/             # Setup and utility scripts
+│   ├── setup.sh         # Automated database setup
+│   └── cleanup.sh       # Database cleanup/reset script
+├── sql/                 # SQL files
+│   ├── schema/          # Database schema definitions
+│   │   └── schema.sql   # Main schema file
+│   ├── seed/            # Sample/seed data
+│   │   └── sample_data.sql
+│   └── query/           # Example queries and reports
+│       └── queries.sql
+├── tests/               # Test files
+├── .gitignore           # Git ignore rules
+├── requirements.txt     # Python dependencies
+└── README.md            # This file
 ```
 
 ## 📊 Database Schema
@@ -52,16 +67,16 @@ church-finance-sql/
 
 1. **Make scripts executable:**
    ```bash
-   chmod +x setup.sh cleanup.sh
+   chmod +x scripts/setup.sh scripts/cleanup.sh
    ```
 
 2. **Run the setup script:**
    ```bash
-   ./setup.sh
+   ./scripts/setup.sh
    ```
    
    This script will:
-   - Create the `church` database
+   - Create the `church_db` database
    - Create the `church_admin` user
    - Apply the schema
    - Load sample data
@@ -76,13 +91,13 @@ church-finance-sql/
    Inside psql, run:
    ```sql
    -- Create the database
-   CREATE DATABASE church;
+   CREATE DATABASE church_db;
    
    -- Create the user with password
-   CREATE USER church_admin WITH PASSWORD 'dhac';
+   CREATE USER church_admin WITH PASSWORD 'church_password';
    
    -- Grant privileges
-   GRANT ALL PRIVILEGES ON DATABASE church TO church_admin;
+   GRANT ALL PRIVILEGES ON DATABASE church_db TO church_admin;
    
    -- Exit psql
    \q
@@ -90,17 +105,17 @@ church-finance-sql/
 
 2. **Apply the database schema:**
    ```bash
-   psql -U church_admin -d church -f schema.sql
+   psql -U church_admin -d church_db -f sql/schema/schema.sql
    ```
 
 3. **Load sample data:**
    ```bash
-   psql -U church_admin -d church -f sample_data.sql
+   psql -U church_admin -d church_db -f sql/seed/sample_data.sql
    ```
 
 4. **Run example queries:**
    ```bash
-   psql -U church_admin -d church -f queries.sql
+   psql -U church_admin -d church_db -f sql/query/queries.sql
    ```
 
 ## 📝 Usage Examples
@@ -108,12 +123,12 @@ church-finance-sql/
 ### Connect to the Database
 
 ```bash
-psql -U church_admin -d church
+psql -U church_admin -d church_db
 ```
 
 ### Sample Queries
 
-The `queries.sql` file includes:
+The `sql/query/queries.sql` file includes:
 
 - **Total Income**: Sum of all income by category
 - **Total Expenses**: Sum of all expenses by category
@@ -123,7 +138,7 @@ The `queries.sql` file includes:
 
 Run all queries:
 ```bash
-psql -U church_admin -d church -f queries.sql
+psql -U church_admin -d church_db -f sql/query/queries.sql
 ```
 
 Or run individual queries inside psql:
@@ -146,25 +161,26 @@ GROUP BY ec.category_name;
 To remove the database and start fresh:
 
 ```bash
-./cleanup.sh
+./scripts/cleanup.sh
 ```
 
-This will drop the `church` database and `church_admin` user. You can then run `./setup.sh` again to start over.
+This will drop the `church_db` database and `church_admin` user. You can then run `./scripts/setup.sh` again to start over.
 
 ## 🔒 Security Notes
 
-- **Default Password**: The default password `'dhac'` is for development only
+- **Default Password**: The default password `'church_password'` is for development only
 - **Production Use**: Change the password before deploying to production:
   ```sql
   ALTER USER church_admin WITH PASSWORD 'your_secure_password';
   ```
+- **Configuration**: Use `config/database.local.yml` for your local credentials (never commit this file)
 - **Access Control**: Limit database access to authorized users only
 
 ## 🛠️ Troubleshooting
 
 ### Permission Denied on Scripts
 ```bash
-chmod +x setup.sh cleanup.sh
+chmod +x scripts/setup.sh scripts/cleanup.sh
 ```
 
 ### Connection Refused
@@ -196,12 +212,20 @@ This project is provided as-is for educational and church management purposes.
 
 Feel free to submit issues or pull requests to improve this project.
 
-## setting up Jupyter Notebook with pandas.bigquery
-```bash
-pip install psycopg2-binary pandas jupyter
-```
+## 📊 Data Analysis with Jupyter
 
-## Get the Jupyter extension if not already then run
-```bash
-pip install pandas psycopg2-binary matplotlib seaborn
-```
+### Setup Python Environment
+
+1. **Install dependencies:**
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+2. **Start Jupyter:**
+   ```bash
+   jupyter notebook
+   ```
+
+3. **Open the sample notebook:**
+   - Navigate to `notebooks/sample.ipynb`
+   - Follow the examples for data exploration and visualization

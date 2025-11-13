@@ -1,0 +1,20 @@
+# Database Configuration
+# Copy this file to database.local.yml and update with your credentials
+
+default: &default
+  host: localhost
+  port: 5432
+  database: church_db
+  user: church_admin
+  password: church_password  # Change this in production!
+
+development:
+  <<: *default
+
+test:
+  <<: *default
+  database: church_db_test
+
+production:
+  <<: *default
+  # Override with environment variables or local config
